@@ -108,7 +108,8 @@ Return ONLY valid JSON using this structure:
     "phone": "",
     "location": "",
     "linkedin": "",
-    "github": ""
+    "github": "",
+    "portfolio": ""
   }},
   "summary": "",
   "skills": [
