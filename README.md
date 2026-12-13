@@ -1,38 +1,69 @@
 # AI Resume Builder & ATS Analyzer
 
 ## Project Overview
-AI Resume Builder & ATS Analyzer is a web-based application that helps users create professional resumes and improve their resumes for Applicant Tracking Systems (ATS).
+AI Resume Builder & ATS Analyzer is a Python-based web application that analyzes resumes using Google's Gemini AI. It helps job seekers understand how well their resumes match a particular job description.
 
 ## Features
-- Generate professional resumes.
-- Analyze resumes and provide an ATS score.
-- Improve resume bullet points.
-- Suggest relevant keywords.
-- Upload and analyze existing resumes.
+- Upload an existing resume in PDF format.
+- Extract text from the uploaded resume.
+- Generate an AI-powered ATS analysis.
+- Calculate an ATS score out of 100.
+- Identify resume strengths and weaknesses.
+- Find missing keywords based on the job description.
+- Provide suggestions for resume improvement.
+- Generate an improved resume summary and bullet points.
 
 ## Technologies Used
 - Python
 - Flask
-- HTML, CSS, JavaScript
-- Natural Language Processing (NLP)
-- Gemini API / OpenAI API
+- Google Gemini API
 - PyPDF2
-- python-docx
+- HTML
+- CSS
+- JavaScript
 
 ## Project Workflow
-1. Users provide their details or upload an existing resume.
-2. The application processes the resume.
-3. AI-based features help analyze and improve the content.
-4. Users can generate an improved resume.
+1. User uploads a PDF resume.
+2. User enters a job description.
+3. The application extracts text from the resume.
+4. The extracted text and job description are sent to Gemini AI.
+5. Gemini analyzes the resume and generates feedback.
+6. The results are displayed on the webpage.
 
-## Installation and Usage
-1. Clone this repository.
-2. Install dependencies:
-   `pip install -r requirements.txt`
-3. Configure your API key using environment variables.
-4. Run the application:
-   `python app.py`
-5. Open the local application in your browser.
+## Installation and Setup
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/akshyakrithika/AI-Resume-Builder-ATS-Analyzer.git
+```
+
+### 2. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure the Gemini API key
+
+Create a `.env` file in the project folder:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+### 4. Run the application
+```bash
+python app.py
+```
+
+### 5. Open in your browser
+```text
+http://127.0.0.1:5000
+```
+
+## Security Notes
+- Keep your Gemini API key private.
+- Never upload your `.env` file to GitHub.
+- Uploaded resumes are deleted after analysis.
 
 ## Project Objective
-To simplify resume creation and help job seekers improve their resumes for better ATS compatibility.
+To help job seekers evaluate and improve their resumes using AI-powered feedback and job-description matching.

@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Preview</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #eef1f5;
+            font-family: 'Lato', Arial, sans-serif;
+            color: #333;
+        }
+
+        .page {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 45px 55px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #17365d;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin: 0 0 15px;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px 18px;
+            margin-bottom: 25px;
+            color: #444;
+            font-size: 12px;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: #eaf0f8;
+            color: #17365d;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .contact-item a {
+            color: #444;
+            text-decoration: none;
+        }
+
+        h2 {
+            color: #17365d;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            border-bottom: 1.5px solid #17365d;
+            padding-bottom: 7px;
+            margin-top: 24px;
+            margin-bottom: 11px;
+        }
+
+        h3 {
+            color: #222;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        p, li {
+            line-height: 1.65;
+            font-size: 12.5px;
+        }
+
+        p {
+            margin-top: 4px;
+            margin-bottom: 7px;
+        }
+
+        ul {
+            padding-left: 21px;
+            margin-top: 5px;
+        }
+
+        li {
+            padding-left: 3px;
+            margin-bottom: 3px;
+        }
+
+        .actions {
+            max-width: 850px;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Lato', Arial, sans-serif;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #254d7e;
+        }
+
+        .back {
+            color: #17365d;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 13px;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .page {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            .contact-item a {
+                color: #333;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- NAME -->
+    <h1>{{ resume.name }}</h1>
+
+    {% if resume.professional_title %}
+    <p style="text-align:center; color:#555; font-size:14px;">
+        {{ resume.professional_title }}
+    </p>
+    {% endif %}
+
+    
+    <!-- CONTACT DETAILS -->
+    {% set contact = resume.contact %}
+
+    <div class="contact">
+
+        {% if contact.get('email') %}
+        <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <span>{{ contact.get('email') }}</span>
+        </div>
+        {% endif %}
+
+        {% if contact.get('phone') %}
+        <div class="contact-item">
+            <span class="contact-icon">☎</span>
+            <span>{{ contact.get('phone') }}</span>
+        </div>
+        {% endif %}
+
+        {% if contact.get('location') %}
+        <div class="contact-item">
+            <span class="contact-icon">⌖</span>
+            <span>{{ contact.get('location') }}</span>
+        </div>
+        {% endif %}
+
+        {% if contact.get('linkedin') %}
+        <div class="contact-item">
+            <span class="contact-icon">in</span>
+            <a href="{{ contact.get('linkedin') }}"
+            target="_blank"
+            rel="noopener noreferrer">
+                {{ contact.get('linkedin') }}
+            </a>
+        </div>
+        {% endif %}
+
+        {% if contact.get('github') %}
+        <div class="contact-item">
+            <span class="contact-icon">GH</span>
+            <a href="{{ contact.get('github') }}"
+            target="_blank"
+            rel="noopener noreferrer">
+                {{ contact.get('github') }}
+            </a>
+        </div>
+        {% endif %}
+
+        {% if contact.get('portfolio') %}
+        <div class="contact-item">
+            <span class="contact-icon">W</span>
+            <a href="{{ contact.get('portfolio') }}"
+            target="_blank"
+            rel="noopener noreferrer">
+                {{ contact.get('portfolio') }}
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+
+    <!-- PROFESSIONAL SUMMARY -->
+    {% if resume.summary %}
+        <h2>PROFESSIONAL SUMMARY</h2>
+        <p>{{ resume.summary }}</p>
+    {% endif %}
+
+    <!-- TECHNICAL SKILLS -->
+    {% if resume.skills %}
+        <h2>TECHNICAL SKILLS</h2>
+
+        {% for skill in resume.skills %}
+            <p>
+                <strong>{{ skill.get('category', '') }}:</strong>
+                {{ skill.get('items', []) | join(', ') }}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+    <!-- EDUCATION -->
+    {% if resume.education %}
+        <h2>EDUCATION</h2>
+
+        {% for edu in resume.education %}
+            <h3>{{ edu.get('degree', '') }}</h3>
+
+            <p>
+                {{ edu.get('institution', '') }}
+
+                {% if edu.get('year') %}
+                    | {{ edu.get('year') }}
+                {% endif %}
+
+                {% if edu.get('details') %}
+                    <br>{{ edu.get('details') }}
+                {% endif %}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+    <!-- EXPERIENCE -->
+    {% if resume.experience %}
+        <h2>EXPERIENCE</h2>
+
+        {% for exp in resume.experience %}
+            <h3>{{ exp.get('role', '') }}</h3>
+
+            <p>
+                {{ exp.get('company', '') }}
+
+                {% if exp.get('duration') %}
+                    | {{ exp.get('duration') }}
+                {% endif %}
+            </p>
+
+            <ul>
+                {% for point in exp.get('points', []) %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    {% endif %}
+
+    <!-- PROJECTS -->
+    {% if resume.projects %}
+        <h2>PROJECTS</h2>
+
+        {% for project in resume.projects %}
+            <h3>{{ project.get('title', '') }}</h3>
+
+            {% if project.get('technologies') %}
+                <p>
+                    <strong>Technologies:</strong>
+                    {{ project.get('technologies', []) | join(', ') }}
+                </p>
+            {% endif %}
+
+            <ul>
+                {% for point in project.get('points', []) %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    {% endif %}
+
+    <!-- CERTIFICATIONS -->
+    {% if resume.certifications %}
+        <h2>CERTIFICATIONS</h2>
+
+        <ul>
+            {% for cert in resume.certifications %}
+                <li>{{ cert }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <!-- ADDITIONAL INFORMATION -->
+
+    {% if resume.coursework %}
+    <h2>RELEVANT COURSEWORK</h2>
+    <p>{{ resume.coursework }}</p>
+    {% endif %}
+
+    {% if resume.achievements %}
+    <h2>ACHIEVEMENTS AND AWARDS</h2>
+    <p>{{ resume.achievements }}</p>
+    {% endif %}
+
+    {% if resume.languages %}
+    <h2>LANGUAGES</h2>
+    <p>{{ resume.languages }}</p>
+    {% endif %}
+
+    {% if resume.workshops %}
+    <h2>WORKSHOPS AND TRAINING</h2>
+    <p>{{ resume.workshops }}</p>
+    {% endif %}
+
+    {% if resume.interests %}
+    <h2>INTERESTS AND HOBBIES</h2>
+    <p>{{ resume.interests }}</p>
+    {% endif %}
+
+</div>
+
+<!-- ACTION BUTTONS -->
+<div class="actions">
+
+    <form action="/download-resume" method="POST">
+        <textarea name="resume" hidden>{{ resume | tojson }}</textarea>
+
+        <button type="submit">
+            Download Professional Resume PDF
+        </button>
+    </form>
+
+    <button onclick="window.print()">
+        Print Resume
+    </button>
+
+    <br>
+
+    <a class="back" href="/resume-builder">
+        Create Another Resume
+    </a>
+
+    <a class="back" href="/">
+        Home
+    </a>
+
+</div>
+
+</body>
+</html>

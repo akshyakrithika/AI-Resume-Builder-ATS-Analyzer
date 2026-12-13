@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AI Resume Builder</h1>
+    <p>Enter your details to generate a professional resume.</p>
+
+    <form action="/build-resume" method="POST">
+
+        <h3>Personal Information</h3>
+
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="text" name="phone" placeholder="Phone Number">
+        <input type="text" name="location" placeholder="City / Location">
+        <input type="text" name="linkedin" placeholder="LinkedIn Profile URL">
+        <input type="text" name="github" placeholder="GitHub Profile URL">
+        <input type="text" name="professional_title" placeholder="Professional Title (e.g. Computer Science Student)">
+        <input type="text" name="portfolio" placeholder="Portfolio Website URL">
+
+        <h3>Relevant Coursework</h3>
+        <textarea name="coursework" placeholder="Enter relevant subjects or coursework"></textarea>
+
+        <h3>Achievements and Awards</h3>
+        <textarea name="achievements" placeholder="Enter awards, competitions and achievements"></textarea>
+
+        <h3>Languages Known</h3>
+        <textarea name="languages" placeholder="Example: English - Fluent, Tamil - Native"></textarea>
+
+        <h3>Workshops and Training</h3>
+        <textarea name="workshops" placeholder="Enter workshops, training programs and dates"></textarea>
+
+        <h3>Interests and Hobbies</h3>
+        <textarea name="interests" placeholder="Enter your interests and hobbies"></textarea>
+
+        <h3>Professional Summary</h3>
+        <textarea name="summary" placeholder="Briefly describe yourself"></textarea>
+
+        <h3>Education</h3>
+        <textarea name="education" placeholder="Degree, College, Year, CGPA" required></textarea>
+
+        <h3>Technical Skills</h3>
+        <textarea name="skills" placeholder="Enter your technical skills" required></textarea>
+
+        <h3>Projects</h3>
+        <textarea name="projects" placeholder="Describe your projects"></textarea>
+
+        <h3>Experience / Internships</h3>
+        <textarea name="experience" placeholder="Describe your experience or internships"></textarea>
+
+        <h3>Certifications</h3>
+        <textarea name="certifications" placeholder="Enter your certifications"></textarea>
+
+        <button type="submit">Generate My Resume</button>
+
+    </form>
+</div>
+
+</body>
+</html>
