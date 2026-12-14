@@ -1,55 +1,82 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ATS Analysis Result</title>
+    <title>ATS Analysis Report</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
 <div class="container">
 
-    <div class="glass-card">
+<div class="glass-card">
 
-        <h1>📊 ATS Analysis Report</h1>
+    <h1>ATS Analysis Report</h1>
 
-        <p class="subtitle">
-            Your resume has been analyzed successfully using <b>Gemini AI</b>.
-        </p>
+    <h2>
+        Estimated ATS Score:
+        {{ report.estimated_ats_score }}/100
+    </h2>
 
-        <div class="result-card">
+    <h3>Strengths</h3>
 
-            {{ result }}
+    {% for item in report.strengths %}
+        <p>✓ {{ item }}</p>
+    {% endfor %}
 
-        </div>
+    <h3>Weaknesses</h3>
 
-        <br>
+    {% for item in report.weaknesses %}
+        <p>• {{ item }}</p>
+    {% endfor %}
 
-        <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+    <h3>Missing Keywords</h3>
 
-            <a href="/" class="back-btn">
-                🔄 Analyze Another Resume
-            </a>
+    {% for item in report.missing_keywords %}
+        <p>• {{ item }}</p>
+    {% endfor %}
 
-            <button onclick="window.print()" style="width:auto;padding:12px 30px;">
-                🖨️ Download / Print Report
-            </button>
+    <h3>General Suggestions</h3>
 
-        </div>
+    {% for item in report.general_suggestions %}
+        <p>• {{ item }}</p>
+    {% endfor %}
 
-    </div>
+    <br>
+
+    <a href="{{ url_for('review_corrections') }}"
+       class="back-btn">
+        Review & Edit Corrections
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('download_annotated') }}"
+       class="back-btn">
+        Download Annotated Original PDF
+    </a>
+
+    <br><br>
+
+    <a href="/analyzer" class="back-btn">
+        Analyze Another Resume
+    </a>
+
+    <p>
+        Note: The ATS score is an AI estimate and not a
+        guaranteed score from any employer's ATS.
+    </p>
+
+</div>
 
 </div>
 
 </body>
-
 </html>

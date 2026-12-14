@@ -1,6 +1,11 @@
 .env
-__pycache__/
-*.pyc
-uploads/
 venv/
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+instance/
+analysis_data/
+uploads/
+*.log
+.DS_Store
