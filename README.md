@@ -1,108 +1,139 @@
 # AI Resume Builder & ATS Analyzer
 
-An AI-powered web application built using Python and Flask to help users create professional resumes and analyze existing resumes against job descriptions.
+An AI-powered web application that helps users create, analyse, and improve their resumes based on specific job descriptions. The application uses AI to evaluate resume content, identify improvement areas, and suggest corrections to improve resume quality and ATS compatibility.
 
 ## Features
 
-### 1. AI Resume Builder
-- Enter personal, educational, and professional details.
-- Generate a structured professional resume using Google Gemini AI.
-- Preview the generated resume.
-- Download the resume as a PDF.
-
-### 2. ATS Resume Analyzer
-- Upload an existing resume in PDF format.
-- Enter the target job description.
-- Analyze the resume using Google Gemini AI.
-- Receive an ATS compatibility score and analysis.
-- Get suggestions to improve resume content.
-- Identify relevant keywords based on the job description.
+- **Resume Upload:** Upload an existing resume in PDF format.
+- **Resume Analysis:** Analyse resume content using AI.
+- **ATS Score:** Generate an estimated ATS compatibility score.
+- **Job Description Matching:** Compare resume content with a given job description.
+- **Keyword Analysis:** Identify relevant and potentially missing keywords.
+- **Improvement Suggestions:** Receive recommendations to improve resume content.
+- **Resume Corrections:** Review suggested corrections and choose which changes to apply.
+- **Corrected Resume Download:** Download the resume with selected corrections.
 
 ## Technologies Used
 
-- Python
-- Flask
-- HTML
-- CSS
-- JavaScript
-- Google Gemini API
-- PyPDF2
-- ReportLab
-- python-dotenv
+- **Programming Language:** Python
+- **Backend:** Flask
+- **Frontend:** HTML, CSS, JavaScript
+- **AI Integration:** Google Gemini API
+- **PDF Processing:** PyPDF2 / PyMuPDF
+- **Document Processing:** python-docx
+- **Environment Management:** Python dotenv
 
 ## Project Structure
 
 ```text
 AI-Resume-Builder-ATS-Analyzer/
 │
+├── templates/
+│   ├── index.html
+│   └── review.html
+│
 ├── app.py
 ├── gemini.py
 ├── parser.py
 ├── requirements.txt
-├── README.md
+├── .env.example
 ├── .gitignore
-│
-├── templates/
-│   ├── home.html
-│   ├── builder.html
-│   ├── index.html
-│   ├── result.html
-│   └── resume_result.html
-│
-└── static/
-    └── style.css
+└── README.md
 ```
+
+*Note: The structure above is illustrative. Your repository may contain additional files and templates.*
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/akshyakrithika/AI-Resume-Builder-ATS-Analyzer.git
+git clone https://github.com/YOUR-USERNAME/AI-Resume-Builder-ATS-Analyzer.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Navigate to the Project Folder
 
 ```bash
 cd AI-Resume-Builder-ATS-Analyzer
 ```
 
-### 3. Install the required dependencies
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux:**
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure the Gemini API key
+### 5. Configure the API Key
 
-Create a `.env` file in the root project folder and add:
+Create a `.env` file in the project directory.
+
+Add your Gemini API key:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
+SECRET_KEY=your_secret_key
 ```
 
-Replace the placeholder with your own Gemini API key.
+Replace the placeholder values with your own credentials.
 
-**Important:** Never upload your actual `.env` file or API key to GitHub.
+**Important:** Never upload your `.env` file or API key to GitHub.
 
-### 5. Run the application
+### 6. Run the Application
 
 ```bash
 python app.py
 ```
 
-### 6. Open the application
-
-Visit the following address in your browser:
+Open your browser and visit:
 
 ```text
-http://127.0.0.1:5000
+http://127.0.0.1:5000/
 ```
 
-## Project Objective
+## How It Works
 
-The objective of this project is to simplify resume creation and help job seekers understand how well their resumes match specific job descriptions through AI-powered analysis and improvement suggestions.
+1. Upload your existing resume.
+2. Enter the job description for the role you are interested in.
+3. The application extracts and analyses the resume content.
+4. AI evaluates the resume against the job description.
+5. View the estimated ATS score, strengths, weaknesses, and improvement suggestions.
+6. Review the suggested corrections.
+7. Select the changes you want to apply.
+8. Download your corrected resume.
 
-## Note
+## Important Note
 
-This project uses the Google Gemini API. An active API key and internet connection are required for AI-powered features.
+The ATS score generated by this application is an AI-based estimate. It does not represent the exact score produced by every company's Applicant Tracking System.
+
+Users should review AI-generated suggestions before applying them to their resumes.
+
+## Future Improvements
+
+- Improved resume formatting preservation.
+- Support for additional resume file formats.
+- More advanced job description matching.
+- Enhanced resume customization options.
+- Additional AI-powered resume improvement features.
+
+## Author
+
+**Developed as an AI-powered resume assistance project.**
+
