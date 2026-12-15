@@ -48,7 +48,7 @@ AI-Resume-Builder-ATS-Analyzer/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/AI-Resume-Builder-ATS-Analyzer.git
+git clone https://github.com/akshyakrithika/AI-Resume-Builder-ATS-Analyzer.git
 ```
 
 ### 2. Navigate to the Project Folder
