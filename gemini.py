@@ -312,6 +312,10 @@ Achievements: {details.get('achievements', '')}
 Languages: {details.get('languages', '')}
 Workshops and Training: {details.get('workshops', '')}
 Interests and Hobbies: {details.get('interests', '')}
+Positions of Responsibility: {details.get('positions_of_responsibility', '')}
+Volunteer Experience: {details.get('volunteer_experience', '')}
+Publications: {details.get('publications', '')}
+References: {details.get('references', '')}
 
 REQUIREMENTS:
 
@@ -330,6 +334,9 @@ REQUIREMENTS:
     when provided.
 12. Do not invent information for optional sections.
 13. Leave empty sections as empty strings.
+14. Include positions of responsibility, volunteer experience, publications and references only when the user provides them.
+15. Keep all user-provided facts accurate. Do not invent dates, metrics, organizations or achievements.
+16. Preserve each user-defined custom section title and its content. Do not silently discard any additional section.
 
 Return ONLY valid JSON using this structure:
 
@@ -379,7 +386,14 @@ Return ONLY valid JSON using this structure:
     "achievements": "",
     "languages": "",
     "workshops": "",
-    "interests": ""
+    "interests": "",
+    "positions_of_responsibility": "",
+    "volunteer_experience": "",
+    "publications": "",
+    "references": "",
+    "custom_sections": [
+        {{"title": "", "content": ""}}
+    ]
 }}
 """
 
@@ -391,4 +405,21 @@ Return ONLY valid JSON using this structure:
         }
     )
 
-    return parse_gemini_response(response)
+    result = parse_gemini_response(response)
+    if not isinstance(result, dict):
+        raise ValueError("Invalid resume data returned by Gemini.")
+
+    # Preserve user-defined sections exactly as entered, even if the model
+    # omits or rewrites them in its structured response.
+    result["custom_sections"] = details.get("custom_sections", []) or []
+
+    # Preserve factual optional fields exactly as the user entered them.
+    for field in (
+        "positions_of_responsibility", "volunteer_experience",
+        "publications", "references", "coursework", "achievements",
+        "languages", "workshops", "interests"
+    ):
+        if details.get(field):
+            result[field] = details[field]
+
+    return result

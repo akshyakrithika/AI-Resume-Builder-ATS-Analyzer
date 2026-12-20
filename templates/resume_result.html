@@ -95,8 +95,20 @@
         }
 
         p, li {
-            line-height: 1.65;
+            line-height: 1.55;
             font-size: 12.5px;
+            widows: 2;
+            orphans: 2;
+        }
+
+        h2, h3 {
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        li, .resume-entry {
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
         p {
@@ -344,6 +356,26 @@
 
     <!-- ADDITIONAL INFORMATION -->
 
+    {% if resume.positions_of_responsibility %}
+    <h2>POSITIONS OF RESPONSIBILITY</h2>
+    <p>{{ resume.positions_of_responsibility }}</p>
+    {% endif %}
+
+    {% if resume.volunteer_experience %}
+    <h2>VOLUNTEER EXPERIENCE</h2>
+    <p>{{ resume.volunteer_experience }}</p>
+    {% endif %}
+
+    {% if resume.publications %}
+    <h2>PUBLICATIONS</h2>
+    <p>{{ resume.publications }}</p>
+    {% endif %}
+
+    {% if resume.references %}
+    <h2>REFERENCES</h2>
+    <p>{{ resume.references }}</p>
+    {% endif %}
+
     {% if resume.coursework %}
     <h2>RELEVANT COURSEWORK</h2>
     <p>{{ resume.coursework }}</p>
@@ -368,6 +400,13 @@
     <h2>INTERESTS AND HOBBIES</h2>
     <p>{{ resume.interests }}</p>
     {% endif %}
+
+    {% for section in resume.custom_sections or [] %}
+        {% if section.get('title') and section.get('content') %}
+        <h2>{{ section.get('title') }}</h2>
+        <p>{{ section.get('content') }}</p>
+        {% endif %}
+    {% endfor %}
 
 </div>
 

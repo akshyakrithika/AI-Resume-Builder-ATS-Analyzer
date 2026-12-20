@@ -40,6 +40,18 @@
         <h3>Interests and Hobbies</h3>
         <textarea name="interests" placeholder="Enter your interests and hobbies"></textarea>
 
+        <h3>Positions of Responsibility</h3>
+        <textarea name="positions_of_responsibility" placeholder="Club roles, student coordinator roles, team leadership, etc."></textarea>
+
+        <h3>Volunteer Experience</h3>
+        <textarea name="volunteer_experience" placeholder="Community service, volunteering, NGO work, etc."></textarea>
+
+        <h3>Publications</h3>
+        <textarea name="publications" placeholder="Research papers, articles, technical blogs, etc."></textarea>
+
+        <h3>References (Optional)</h3>
+        <textarea name="references" placeholder="Add references only if you want them included."></textarea>
+
         <h3>Professional Summary</h3>
         <textarea name="summary" placeholder="Briefly describe yourself"></textarea>
 
@@ -58,10 +70,54 @@
         <h3>Certifications</h3>
         <textarea name="certifications" placeholder="Enter your certifications"></textarea>
 
+        <section class="custom-sections" style="margin-top:28px;">
+            <h3>Additional Custom Sections</h3>
+            <p>You can add any other section you need, such as Courses, Hackathons, Research, Extracurricular Activities, or Awards.</p>
+            <div id="custom-section-list"></div>
+            <button type="button" id="add-custom-section" style="margin:12px 0;">+ Add another section</button>
+        </section>
+
         <button type="submit">Generate My Resume</button>
 
     </form>
 </div>
+
+<script>
+(function () {
+    const list = document.getElementById('custom-section-list');
+    const addButton = document.getElementById('add-custom-section');
+
+    function addSection(title = '', content = '') {
+        const card = document.createElement('div');
+        card.className = 'custom-section-card';
+        card.style.cssText = 'background:rgba(255,255,255,.12);padding:16px;border-radius:12px;margin:12px 0;';
+
+        const heading = document.createElement('input');
+        heading.type = 'text';
+        heading.name = 'custom_section_title[]';
+        heading.placeholder = 'Section title (e.g. Hackathons)';
+        heading.value = title;
+        heading.required = true;
+
+        const details = document.createElement('textarea');
+        details.name = 'custom_section_content[]';
+        details.placeholder = 'Enter the details you want to include';
+        details.value = content;
+        details.required = true;
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Remove this section';
+        remove.style.cssText = 'margin-top:8px;background:#8b2635;font-size:14px;padding:9px 14px;width:auto;';
+        remove.addEventListener('click', () => card.remove());
+
+        card.append(heading, details, remove);
+        list.appendChild(card);
+    }
+
+    addButton.addEventListener('click', () => addSection());
+})();
+</script>
 
 </body>
 </html>
