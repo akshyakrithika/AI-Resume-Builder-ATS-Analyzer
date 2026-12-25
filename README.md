@@ -1,157 +1,166 @@
-# AI Resume Builder & ATS Analyzer
+# CareerProof AI
 
-An AI-powered resume analysis and improvement web application built using Python and Flask. It helps job seekers compare their resumes with specific job descriptions, identify missing keywords, receive improvement suggestions, and generate professional resume PDFs.
+CareerProof AI is a Flask-based career workspace that helps users build resumes, analyze them against job descriptions, review suggested corrections, and organize job applications.
 
 ## Features
 
-- **Resume Upload:** Upload an existing resume in PDF format.
-- **AI Resume Analysis:** Analyze resume content using Google Gemini.
-- **Estimated ATS Score:** Get an estimated score based on how well your resume matches a job description.
-- **Job Description Matching:** Compare your resume with the requirements of a specific role.
-- **Keyword Analysis:** Identify relevant, missing, and partially matched keywords.
-- **Improvement Suggestions:** Receive recommendations to improve your professional summary, skills, and experience descriptions.
-- **Resume Corrections:** Review suggested changes and choose which corrections to apply.
-- **Resume PDF Generation:** Generate and download a professional resume PDF.
+- **Resume Builder:** Create a professional PDF resume with predefined and custom sections.
+- **ATS Analyzer:** Compare a text-based PDF resume with a job description and receive an estimated match score.
+- **Resume Review:** Review suggested changes before downloading a corrected or annotated PDF.
+- **Career Profile:** Maintain a master profile for comparing your experience with job requirements.
+- **Job Description Analysis:** Extract skills, responsibilities, requirements, and eligibility notes.
+- **Profile-to-Job Matching:** Compare job requirements with your saved profile.
+- **Application Studio:** Draft cover letters, recruiter messages, and interview-preparation questions.
+- **Application Tracker:** Track applications across Saved, Applied, Assessment, Interview, Rejected, and Offer stages.
 
-## Technologies Used
+## Technologies
 
 | Technology | Purpose |
 |---|---|
-| Python | Core programming language |
-| Flask | Web application framework |
-| HTML, CSS, JavaScript | Frontend development |
-| Google Gemini API | AI-powered resume analysis |
-| PyPDF2 | PDF text extraction |
-| PyMuPDF | PDF processing |
+| Python and Flask | Backend and web application |
+| HTML and CSS | User interface |
+| Google Gemini API | AI-assisted analysis and drafting |
+| PyPDF2 and PyMuPDF | PDF extraction and processing |
 | ReportLab | PDF generation |
-| python-dotenv | Environment variable management |
+| SQLite | Local career data storage |
+| python-dotenv | Environment configuration |
 
 ## Project Structure
 
 ```text
-AI-Resume-Builder-ATS-Analyzer/
-│
-├── static/
-├── templates/
-│
+CareerProof-AI/
 ├── app.py
 ├── career_module.py
 ├── gemini.py
 ├── parser.py
 ├── pdf_generator.py
-│
+├── static/
+│   └── style.css
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── builder.html
+│   ├── result.html
+│   ├── resume_result.html
+│   ├── review.html
+│   └── career/
+│       ├── dashboard.html
+│       ├── profile.html
+│       ├── jobs.html
+│       ├── job_detail.html
+│       ├── studio.html
+│       └── applications.html
+├── agensi-skill/
+│   └── SKILL.md
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Installation and Setup
+## Installation
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/akshyakrithika/AI-Resume-Builder-ATS-Analyzer.git
-```
-
-### 2. Navigate to the Project Folder
-
-```bash
 cd AI-Resume-Builder-ATS-Analyzer
 ```
 
-### 3. Create a Virtual Environment
+### 2. Create a virtual environment
+
+Use Python 3.10 or newer.
 
 ```bash
 python -m venv venv
 ```
 
-Activate the environment:
+Activate it on Windows:
 
-**Windows:**
-```bash
-venv\Scripts\activate
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
+On macOS or Linux:
+
 ```bash
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### 4. Configure environment variables
 
-Create a `.env` file using the provided example.
+Copy the example file.
 
-**Windows:**
-```bash
-copy .env.example .env
+Windows:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-**macOS / Linux:**
+macOS or Linux:
+
 ```bash
 cp .env.example .env
 ```
 
-Open the `.env` file and replace the placeholder values with your actual API credentials.
-
-Example:
+Edit `.env` with your own values:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key
-SECRET_KEY=your_secret_key
+GEMINI_API_KEY=your_gemini_api_key_here
+FLASK_SECRET_KEY=replace_with_a_long_random_secret
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
-**Important:** Never upload your actual `.env` file or API keys to GitHub.
+Never commit your real `.env` file or API key.
 
-### 6. Run the Application
+### 5. Run the application
 
 ```bash
 python app.py
 ```
 
-Open your browser and visit:
+Open `http://127.0.0.1:5000` in your browser.
 
-```text
-http://127.0.0.1:5000/
-```
+## Getting Started
 
-## How It Works
+1. Open the resume builder to enter your details and generate a PDF, or open the analyzer to upload an existing text-based PDF.
+2. Paste a job description to compare your resume with the role.
+3. Review the estimated match score, missing keywords, and suggested changes.
+4. Select appropriate corrections and download the resulting PDF.
+5. Use the career workspace to maintain your profile, prepare application materials, and track applications.
 
-1. Upload your existing resume in PDF format.
-2. Enter the job description for the role you are targeting.
-3. The application extracts and analyzes your resume content.
-4. AI compares your resume with the job requirements.
-5. Review the estimated ATS score, strengths, weaknesses, and missing keywords.
-6. Read the suggested resume improvements.
-7. Review and select the corrections you want to apply.
-8. Generate and download your resume PDF.
+## Agensi Skill
 
-## Important Note
+The `agensi-skill/` folder contains the skill instructions for agent-based use. The Flask website and the Agensi skill are separate experiences: the website's dashboard and styling are not automatically included when someone uses the skill through an AI agent.
 
-The ATS score is an AI-generated estimate based on resume and job description matching. It does not represent the exact score generated by an employer's Applicant Tracking System and does not guarantee interview selection.
+## Accuracy and Limitations
 
-Always review AI-generated suggestions and verify their accuracy before using your resume.
+- ATS scores and profile-to-job match percentages are estimates, not actual employer ATS results or guarantees of selection.
+- Only add skills and experience you can honestly demonstrate.
+- Scanned or image-only PDFs may not support text extraction.
+- Review generated PDFs for spacing, alignment, and page breaks.
+- AI-generated suggestions should be checked for accuracy before use.
 
-## Known Limitations
+## Privacy and Security
 
-- Image-only and scanned PDFs may not be supported for text extraction.
-- Generated PDF formatting should be reviewed before submitting applications.
-- AI-generated suggestions may require manual editing to ensure accuracy.
+Career profile and tracker data are stored locally in `career_data.db`. AI features may send resume text, job descriptions, or profile information to Gemini. Avoid submitting sensitive information without permission.
+
+Do not commit API keys, `.env`, personal resumes, generated reports, or local databases. The application is intended for local use; add authentication, HTTPS, and appropriate data protections before public or multi-user deployment.
 
 ## Future Improvements
 
-- Improved preservation of original resume formatting.
-- Support for additional resume file formats.
-- More advanced job description matching.
-- Customizable resume sections and templates.
-- Additional AI-powered career assistance features.
+- Resume version history
+- Evidence-backed claim verification
+- Guided learning roadmaps
+- Additional file formats and OCR
+- User accounts and cloud synchronization
 
 ## Author
 
-Developed as an AI-powered resume assistance project using Python, Flask, and Google Gemini.
+CareerProof AI is an AI-assisted resume and career application project built with Python, Flask, and Google Gemini.
