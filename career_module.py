@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import json, os, re, sqlite3, uuid
 from datetime import datetime, timezone
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
@@ -84,8 +86,17 @@ def dashboard():
         apps = con.execute('SELECT COUNT(*) FROM applications').fetchone()[0]
         interviews = con.execute("SELECT COUNT(*) FROM applications WHERE status='Interview'").fetchone()[0]
         recent = con.execute('SELECT * FROM applications ORDER BY created_at DESC LIMIT 5').fetchall()
+    with db() as con:
+        counts = dict(con.execute('SELECT status, COUNT(*) FROM applications GROUP BY status').fetchall())
+    pipeline = [(k, counts.get(k, 0)) for k in ('Saved','Applied','Assessment','Interview','Rejected','Offer')]
+    scores = []
+    for f in sorted(Path(current_app.config['ANALYSIS_FOLDER']).glob('*.json'), key=lambda f: f.stat().st_mtime):
+        try:
+            scores.append(max(0, min(100, int(json.loads(f.read_text(encoding='utf-8'))['estimated_ats_score']))))
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     p = get_profile(); done = sum(bool(p.get(k)) for k in ('full_name','target_role','education','skills','experience','projects'))
-    return render_template('career/dashboard.html', profile=p, jobs=jobs, apps=apps, interviews=interviews, recent=recent, profile_completion=round(done/6*100))
+    return render_template('career/dashboard.html', profile=p, jobs=jobs, apps=apps, interviews=interviews, recent=recent, profile_completion=round(done/6*100), pipeline=pipeline, scores=scores)
 
 
 @career_bp.route('/profile', methods=['GET','POST'])
@@ -164,3 +175,9 @@ def studio(job_id):
         except Exception:
             current_app.logger.exception('Application Studio failed'); flash('Could not generate the pack. Check API setup and retry.','error')
     return render_template('career/studio.html',job=job,output=output)
+
+
+@career_bp.app_context_processor
+def profile_badge():
+    p = get_profile()
+    return {'profile_pct': round(sum(bool(p.get(k)) for k in ('full_name','target_role','education','skills','experience','projects'))/6*100)}

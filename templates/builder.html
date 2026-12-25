@@ -1,123 +1,13 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>AI Resume Builder</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-
-<body>
-
-<div class="container">
-    <h1>AI Resume Builder</h1>
-    <p>Enter your details to generate a professional resume.</p>
-
-    <form action="/build-resume" method="POST">
-
-        <h3>Personal Information</h3>
-
-        <input type="text" name="name" placeholder="Full Name" required>
-        <input type="email" name="email" placeholder="Email Address" required>
-        <input type="text" name="phone" placeholder="Phone Number">
-        <input type="text" name="location" placeholder="City / Location">
-        <input type="text" name="linkedin" placeholder="LinkedIn Profile URL">
-        <input type="text" name="github" placeholder="GitHub Profile URL">
-        <input type="text" name="professional_title" placeholder="Professional Title (e.g. Computer Science Student)">
-        <input type="text" name="portfolio" placeholder="Portfolio Website URL">
-
-        <h3>Relevant Coursework</h3>
-        <textarea name="coursework" placeholder="Enter relevant subjects or coursework"></textarea>
-
-        <h3>Achievements and Awards</h3>
-        <textarea name="achievements" placeholder="Enter awards, competitions and achievements"></textarea>
-
-        <h3>Languages Known</h3>
-        <textarea name="languages" placeholder="Example: English - Fluent, Tamil - Native"></textarea>
-
-        <h3>Workshops and Training</h3>
-        <textarea name="workshops" placeholder="Enter workshops, training programs and dates"></textarea>
-
-        <h3>Interests and Hobbies</h3>
-        <textarea name="interests" placeholder="Enter your interests and hobbies"></textarea>
-
-        <h3>Positions of Responsibility</h3>
-        <textarea name="positions_of_responsibility" placeholder="Club roles, student coordinator roles, team leadership, etc."></textarea>
-
-        <h3>Volunteer Experience</h3>
-        <textarea name="volunteer_experience" placeholder="Community service, volunteering, NGO work, etc."></textarea>
-
-        <h3>Publications</h3>
-        <textarea name="publications" placeholder="Research papers, articles, technical blogs, etc."></textarea>
-
-        <h3>References (Optional)</h3>
-        <textarea name="references" placeholder="Add references only if you want them included."></textarea>
-
-        <h3>Professional Summary</h3>
-        <textarea name="summary" placeholder="Briefly describe yourself"></textarea>
-
-        <h3>Education</h3>
-        <textarea name="education" placeholder="Degree, College, Year, CGPA" required></textarea>
-
-        <h3>Technical Skills</h3>
-        <textarea name="skills" placeholder="Enter your technical skills" required></textarea>
-
-        <h3>Projects</h3>
-        <textarea name="projects" placeholder="Describe your projects"></textarea>
-
-        <h3>Experience / Internships</h3>
-        <textarea name="experience" placeholder="Describe your experience or internships"></textarea>
-
-        <h3>Certifications</h3>
-        <textarea name="certifications" placeholder="Enter your certifications"></textarea>
-
-        <section class="custom-sections" style="margin-top:28px;">
-            <h3>Additional Custom Sections</h3>
-            <p>You can add any other section you need, such as Courses, Hackathons, Research, Extracurricular Activities, or Awards.</p>
-            <div id="custom-section-list"></div>
-            <button type="button" id="add-custom-section" style="margin:12px 0;">+ Add another section</button>
-        </section>
-
-        <button type="submit">Generate My Resume</button>
-
-    </form>
-</div>
-
+{% extends "base.html" %}{% block title %}AI Resume Builder{% endblock %}{% block content %}
+<section class="card"><h1>AI Resume Builder</h1><p>Build a professional, ATS-friendly resume.</p><label>Resume completion<progress id="bar" max="7" value="0"></progress></label></section>
+<form id="f" class="cols wide" action="/build-resume" method="POST"><div><div class="card"><h2>Personal information</h2><div class="form-grid"><label>Full name<input type="text" name="name" required></label><label>Professional title<input type="text" name="professional_title" ></label><label>Email address<input type="email" name="email" required></label><label>Phone number<input type="text" name="phone" ></label><label>City / location<input type="text" name="location" ></label><label>LinkedIn URL<input type="text" name="linkedin" ></label><label>GitHub URL<input type="text" name="github" ></label><label>Portfolio URL<input type="text" name="portfolio" ></label></div></div><div class="card"><h2>Professional summary</h2><label>Summary<textarea name="summary" rows="4" placeholder="Briefly describe yourself" ></textarea></label></div><div class="card"><h2>Education</h2><label>Education<textarea name="education" rows="4" placeholder="Degree, college, year, CGPA" required></textarea></label></div><div class="card"><h2>Technical skills</h2><label>Skills<textarea name="skills" rows="4" placeholder="Python, Flask, SQL" required></textarea></label></div><div class="card"><h2>Projects</h2><label>Projects<textarea name="projects" rows="4" placeholder="What you built and the results" ></textarea></label></div><div class="card"><h2>Experience and internships</h2><label>Experience<textarea name="experience" rows="4" placeholder="Role, company, dates, achievements" ></textarea></label></div><div class="card"><h2>Certifications</h2><label>Certifications<textarea name="certifications" rows="4" placeholder="Name and issuer" ></textarea></label></div><details class="card"><summary>More sections (optional)</summary><label>Relevant coursework<textarea name="coursework" rows="4" placeholder="Optional" ></textarea></label><label>Achievements and awards<textarea name="achievements" rows="4" placeholder="Optional" ></textarea></label><label>Languages<textarea name="languages" rows="4" placeholder="Optional" ></textarea></label><label>Workshops and training<textarea name="workshops" rows="4" placeholder="Optional" ></textarea></label><label>Interests<textarea name="interests" rows="4" placeholder="Optional" ></textarea></label><label>Positions of responsibility<textarea name="positions_of_responsibility" rows="4" placeholder="Optional" ></textarea></label><label>Volunteer experience<textarea name="volunteer_experience" rows="4" placeholder="Optional" ></textarea></label><label>Publications<textarea name="publications" rows="4" placeholder="Optional" ></textarea></label><label>References<textarea name="references" rows="4" placeholder="Optional" ></textarea></label></details><div class="card"><h2>Custom sections</h2><div id="list"></div><button type="button" class="ghost" id="add">Add another section</button></div><button>Generate my resume</button></div>
+<div class="card preview"><h2>Live resume preview</h2><div class="paper" id="pv"></div></div></form>
 <script>
-(function () {
-    const list = document.getElementById('custom-section-list');
-    const addButton = document.getElementById('add-custom-section');
-
-    function addSection(title = '', content = '') {
-        const card = document.createElement('div');
-        card.className = 'custom-section-card';
-        card.style.cssText = 'background:rgba(255,255,255,.12);padding:16px;border-radius:12px;margin:12px 0;';
-
-        const heading = document.createElement('input');
-        heading.type = 'text';
-        heading.name = 'custom_section_title[]';
-        heading.placeholder = 'Section title (e.g. Hackathons)';
-        heading.value = title;
-        heading.required = true;
-
-        const details = document.createElement('textarea');
-        details.name = 'custom_section_content[]';
-        details.placeholder = 'Enter the details you want to include';
-        details.value = content;
-        details.required = true;
-
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.textContent = 'Remove this section';
-        remove.style.cssText = 'margin-top:8px;background:#8b2635;font-size:14px;padding:9px 14px;width:auto;';
-        remove.addEventListener('click', () => card.remove());
-
-        card.append(heading, details, remove);
-        list.appendChild(card);
-    }
-
-    addButton.addEventListener('click', () => addSection());
-})();
+const keys=['summary','skills','experience','projects','education','certifications'];
+function draw(){const v=n=>f.elements[n].value.trim(),add=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;pv.append(e)};pv.textContent='';
+add('h1',v('name')||'Your name');add('p',v('professional_title'));add('small',['location','email','phone','linkedin','github','portfolio'].map(v).filter(Boolean).join(' | '));
+keys.forEach(k=>{if(v(k)){add('h3',k[0].toUpperCase()+k.slice(1));add('p',v(k),'pre')}});bar.value=['name',...keys].filter(v).length}
+f.addEventListener('input',draw);draw();
+add.onclick=()=>{const d=document.createElement('div');d.innerHTML='<input name="custom_section_title[]" placeholder="Section title" required><textarea name="custom_section_content[]" placeholder="Details" required></textarea><button type="button" class="ghost">Remove section</button>';d.lastChild.onclick=()=>d.remove();list.append(d)};
 </script>
-
-</body>
-</html>
+{% endblock %}

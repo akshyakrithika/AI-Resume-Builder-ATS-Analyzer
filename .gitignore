@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 venv/
 .venv/
 __pycache__/
@@ -7,5 +9,6 @@ __pycache__/
 instance/
 analysis_data/
 uploads/
+career_data.db
 *.log
 .DS_Store

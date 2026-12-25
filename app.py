@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, send_file, session,abort
+from flask import Flask, render_template, request, send_file, session,abort, redirect, url_for
 from werkzeug.utils import secure_filename
 from parser import extract_text_from_pdf
 from gemini import analyze_resume, generate_resume
@@ -103,7 +103,7 @@ def get_analysis_report(analysis_id=None):
 @app.route("/")
 def home():
 
-    return render_template("home.html")
+    return redirect(url_for("career.dashboard"))
 
 
 # ==========================================
